@@ -5,14 +5,22 @@ import PaperCard from "../../components/paperCard/PaperCard";
 import { greeting, news, publications, skills } from "../../portfolio.js";
 
 function NewsText({ item }) {
-  if (item.href) {
-    return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer">
-        {item.text}
-      </a>
-    );
-  }
-  return item.to ? <Link to={item.to}>{item.text}</Link> : item.text;
+  const [before, after] = item.venue
+    ? item.text.split(item.venue)
+    : [item.text, ""];
+  return (
+    <>
+      {before}
+      {item.venue && <strong>{item.venue}</strong>}
+      {after}{" "}
+      {item.href && (
+        <a href={item.href} target="_blank" rel="noopener noreferrer">
+          Read paper
+        </a>
+      )}
+      {item.to && <Link to={item.to}>Details</Link>}
+    </>
+  );
 }
 
 export default function Home() {

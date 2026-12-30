@@ -1,6 +1,18 @@
 import React, { useState } from "react";
 import { publicationsHeader } from "../../portfolio.js";
 
+const TYPE_ICONS = {
+  Conference: "fas fa-users",
+  Workshop: "fas fa-chalkboard-teacher",
+  Journal: "fas fa-book-open",
+};
+
+const LINK_ICONS = {
+  Paper: "fas fa-file-alt",
+  PDF: "fas fa-file-pdf",
+  Code: "fab fa-github",
+};
+
 function toBibtex(pub) {
   const firstAuthor = pub.authors[0].split(",")[0].toLowerCase();
   const firstWord = pub.title.split(/[^A-Za-z]+/).find((w) => w.length > 3);
@@ -42,8 +54,17 @@ export default function PaperCard({ pub }) {
   return (
     <article className="paper">
       <div className="paper-side">
-        <span className="badge">{pub.venueShort}</span>
-        <span className="paper-kind">{pub.type}</span>
+        {pub.logo && (
+          <span className="venue-logo">
+            <img
+              src={require(`../../assets/images/venues/${pub.logo}`)}
+              alt={`${pub.venue} logo`}
+            />
+          </span>
+        )}
+        <span className={`badge badge-${pub.type.toLowerCase()}`}>
+          {pub.venueShort} {pub.year}
+        </span>
       </div>
       <div>
         <h3>{pub.title}</h3>
@@ -62,23 +83,24 @@ export default function PaperCard({ pub }) {
           </p>
         )}
         <p className="paper-venue">
+          <i className={TYPE_ICONS[pub.type]} aria-hidden="true"></i> {pub.type}:{" "}
           <em>{pub.venue}</em>
           {pub.details && `, ${pub.details}`}, {pub.year}
         </p>
         <div className="paper-actions">
           {pub.abstract && (
             <button type="button" className="btn" aria-expanded={panel === "abs"} onClick={() => toggle("abs")}>
-              Abstract
+              <i className="fas fa-align-left" aria-hidden="true"></i> Abstract
             </button>
           )}
           {links.map(([label, href]) => (
             <a key={label} className="btn" href={href} target="_blank" rel="noopener noreferrer">
-              {label}
+              <i className={LINK_ICONS[label]} aria-hidden="true"></i> {label}
             </a>
           ))}
           {hasAuthors && (
             <button type="button" className="btn" aria-expanded={panel === "bib"} onClick={() => toggle("bib")}>
-              BibTeX
+              <i className="fas fa-quote-right" aria-hidden="true"></i> BibTeX
             </button>
           )}
         </div>

@@ -40,6 +40,7 @@ Add an entry to `publications.data` in `src/portfolio.js`:
   authors: ["Author, A.", "Kumar, S.", "Author, B."],
   venue: "Full venue name",
   venueShort: "NeurIPS",
+  logo: "neurips.png",      // file in src/assets/images/venues/ (optional)
   selected: true,           // show under "Selected publications" on the home page
   year: 2026,
   type: "Conference",       // "Conference" | "Workshop" | "Journal"
@@ -58,10 +59,12 @@ Add an entry to `publications.data` in `src/portfolio.js`:
 | `src/assets/images/sandeep_profile.png` (and `public/images/`) | Profile photo (sidebar, search results) |
 | `public/icons/profile-og.png` | Preview image when the link is shared (1200×630) |
 | `src/assets/docs/Sandeep_Kumar_Resume.pdf` and `public/docs/Sandeep_Kumar_Resume.pdf` | Resume viewer and download — replace **both** when updating the resume |
+| `src/assets/images/venues/` | Conference and journal logos on papers |
+| `src/assets/images/logos/` | Institution logos on the Experience and Education pages |
 
 ### Colours and layout
 
-Colours for light and dark mode, fonts and page styles are in `src/academic.css`. The menu is in `src/components/header/Header.js`. Set `isSplash` to `false` in `src/portfolio.js` to turn off the opening animation.
+Colours for light and dark mode, fonts and page styles are in `src/academic.css`. The menu is in `src/components/header/Header.js`.
 
 ## Search engines (SEO)
 

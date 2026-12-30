@@ -1,5 +1,6 @@
 import React from "react";
 import Layout from "../../components/layout/Layout";
+import OrgLogo from "../../components/layout/OrgLogo";
 import { certifications, degrees } from "../../portfolio.js";
 
 export default function Education() {
@@ -8,7 +9,10 @@ export default function Education() {
       <h1>Education</h1>
       {degrees.degrees.map((d) => (
         <div className="row" key={d.title}>
-          <div className="row-label">{d.duration}</div>
+          <div className="row-label">
+            <OrgLogo file={d.logo_path} />
+            {d.duration}
+          </div>
           <div>
             <h3>{d.subtitle}</h3>
             <a href={d.website_link} target="_blank" rel="noopener noreferrer">

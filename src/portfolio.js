@@ -2,11 +2,6 @@
  * This file follows the original ashutosh1919/masterPortfolio data structure.
  */
 
-// Website related settings
-const settings = {
-  isSplash: true, // Keep the SK splash/loading animation before the home page.
-};
-
 // SEO related settings
 const seo = {
   title: "Sandeep Kumar (Choudhary) – PhD Researcher, IIT Bombay",
@@ -53,14 +48,15 @@ const greeting = {
 };
 
 // News on the home page, newest first. "to" links to a page of this site,
-// "href" to another website; both are optional.
+// "href" to another website; "venue" is the part of the text shown in bold.
 const news = [
-  { date: "Dec 2026", text: "Our paper on predicting PD-L1 expression and overall survival in lung cancer from CT is published in Cancers.", href: "https://www.mdpi.com/2072-6694/19/1/70" },
-  { date: "Dec 2026", text: "HCTMNet, on all-in-one image restoration, is published in Computer and Decision Making.", href: "https://doi.org/10.1922/comdem.v4i1.1.19704" },
-  { date: "Dec 2026", text: "Our paper on autosegmentation of organs at risk in craniospinal irradiation appears in Clinical Oncology.", href: "https://doi.org/10.1016/j.clon.2026.104387" },
-  { date: "2026", text: "Model-Substitution Risk Control will appear at ICLR 2027.", to: "/publications" },
-  { date: "2026", text: "Concept-Aware Wasserstein Routing for few-shot WSI classification is at NeurIPS 2026.", to: "/publications" },
-  { date: "2026", text: "OmniSurvival is at BMVC 2026, and DTS is at an EMNLP 2026 workshop.", to: "/publications" },
+  { date: "Dec 2026", venue: "Cancers", text: "Our paper on predicting PD-L1 expression and overall survival in lung cancer from CT is published in Cancers.", href: "https://www.mdpi.com/2072-6694/19/1/70" },
+  { date: "Dec 2026", venue: "Computer and Decision Making", text: "HCTMNet, on all-in-one image restoration, is published in Computer and Decision Making.", href: "https://doi.org/10.1922/comdem.v4i1.1.19704" },
+  { date: "Dec 2026", venue: "Clinical Oncology", text: "Our paper on autosegmentation of organs at risk in craniospinal irradiation appears in Clinical Oncology.", href: "https://doi.org/10.1016/j.clon.2026.104387" },
+  { date: "2026", venue: "ICLR 2027", text: "Model-Substitution Risk Control will appear at ICLR 2027.", to: "/publications" },
+  { date: "2026", venue: "NeurIPS 2026", text: "Concept-Aware Wasserstein Routing for few-shot WSI classification is at NeurIPS 2026.", to: "/publications" },
+  { date: "2026", venue: "BMVC 2026", text: "OmniSurvival, on cancer survival prediction, is at BMVC 2026.", to: "/publications" },
+  { date: "2026", venue: "EMNLP 2026", text: "DTS, on gradient-free hallucination detection, is at an EMNLP 2026 workshop.", to: "/publications" },
 ];
 
 const socialMediaLinks = [
@@ -301,7 +297,7 @@ const degrees = {
     {
       title: "Indian Institute of Technology Bombay",
       subtitle: "PhD, Centre for Machine Intelligence and Data Science",
-      logo_path: "iitb_logo.png",
+      logo_path: "iitb.png",
       alt_name: "IIT Bombay",
       duration: "2024 - Present",
       descriptions: [
@@ -313,7 +309,7 @@ const degrees = {
     {
       title: "Central University of Rajasthan",
       subtitle: "Integrated Master's in Computer Science",
-      logo_path: "curaj_logo.gif",
+      logo_path: "curaj.png",
       alt_name: "Central University of Rajasthan",
       duration: "2018 - 2023",
       descriptions: [
@@ -403,7 +399,7 @@ const experience = {
           title: "PhD Researcher",
           company: "Centre for Machine Intelligence and Data Science, IIT Bombay",
           company_url: "https://www.minds.iitb.ac.in/people/students/sandeep-kumar",
-          logo_path: "iitb_logo.png",
+          logo_path: "iitb.png",
           duration: "2024 - Present",
           location: "Mumbai, Maharashtra, India",
           description:
@@ -414,7 +410,7 @@ const experience = {
           title: "Teaching Assistant",
           company: "Indian Institute of Technology Bombay",
           company_url: "https://www.iitb.ac.in/",
-          logo_path: "iitb_logo.png",
+          logo_path: "iitb.png",
           duration: "Jan 2025 - Present",
           location: "Mumbai, Maharashtra, India",
           description:
@@ -425,7 +421,7 @@ const experience = {
           title: "Teaching Assistant - Deep Learning and Generative AI",
           company: "Great Learning and IIT Bombay",
           company_url: "https://www.mygreatlearning.com/",
-          logo_path: "great_learning_logo.jpg",
+          logo_path: "great_learning.png",
           duration: "Jan 2026 - Present",
           location: "India",
           description:
@@ -436,7 +432,7 @@ const experience = {
           title: "Research and Project Mentor",
           company: "Student Mentorship and Academic Guidance",
           company_url: "https://github.com/SandeepKumar96808",
-          logo_path: "mentor_logo.svg",
+          logo_path: "",
           duration: "2025 - Present",
           location: "India",
           description:
@@ -452,7 +448,7 @@ const experience = {
           title: "Research Intern - Medical Imaging AI",
           company: "Transformer Neural Scan Quest Pvt. Ltd. (TNSQAI)",
           company_url: "https://github.com/SandeepKumar96808",
-          logo_path: "tnsqai_logo.jpg",
+          logo_path: "tnsqai.png",
           duration: "May 2025 - Feb 2026",
           location: "Remote",
           description:
@@ -468,7 +464,7 @@ const experience = {
           title: "Assistant Professor, Computer Science",
           company: "Central University of Rajasthan",
           company_url: "https://www.curaj.ac.in/",
-          logo_path: "curaj_logo.gif",
+          logo_path: "curaj.png",
           duration: "Sep 2023 - Jan 2024",
           location: "Ajmer, Rajasthan, India",
           description:
@@ -479,7 +475,7 @@ const experience = {
           title: "Content Reviewer and Writer",
           company: "GeeksforGeeks",
           company_url: "https://www.geeksforgeeks.org/",
-          logo_path: "gfg_logo.png",
+          logo_path: "gfg.png",
           duration: "Jan 2023 - Dec 2023",
           location: "Remote",
           description:
@@ -490,7 +486,7 @@ const experience = {
           title: "Software Developer",
           company: "Seva LLP",
           company_url: "https://github.com/SandeepKumar96808",
-          logo_path: "seva_logo.svg",
+          logo_path: "seva.png",
           duration: "Feb 2023 - Aug 2023",
           location: "Ajmer, Rajasthan, India",
           description:
@@ -501,7 +497,7 @@ const experience = {
           title: "Data Science Intern",
           company: "Elamigo Ecom Pvt. Ltd.",
           company_url: "https://github.com/SandeepKumar96808",
-          logo_path: "elamigo_logo.jpg",
+          logo_path: "elamigo.png",
           duration: "Dec 2022 - Feb 2023",
           location: "Remote",
           description:
@@ -512,7 +508,7 @@ const experience = {
           title: "WordPress Developer",
           company: "Unvoiced Media and Entertainment Pvt. Ltd.",
           company_url: "https://github.com/SandeepKumar96808",
-          logo_path: "wordpress_logo.svg",
+          logo_path: "",
           duration: "Apr 2021 - Oct 2022",
           location: "Remote",
           description:
@@ -523,7 +519,7 @@ const experience = {
           title: "Subject Matter Expert",
           company: "Chegg",
           company_url: "https://www.chegg.com/",
-          logo_path: "chegg_logo.png",
+          logo_path: "chegg.png",
           duration: "Nov 2020 - Jun 2021",
           location: "India",
           description:
@@ -534,7 +530,7 @@ const experience = {
           title: "IT Intern",
           company: "Seva Enterprise Limited",
           company_url: "https://github.com/SandeepKumar96808",
-          logo_path: "seva_logo.svg",
+          logo_path: "seva.png",
           duration: "Jan 2021 - Mar 2021",
           location: "Ajmer, Rajasthan, India",
           description:
@@ -565,7 +561,7 @@ const publicationsHeader = {
 
 // Required: id, title, authors, venue, venueShort, year, type
 //   ("Conference" | "Journal" | "Workshop").
-// Optional: selected (show on the home page), details (volume/pages as shown),
+// Optional: logo (file in src/assets/images/venues/), selected (show on the home page), details (volume/pages as shown),
 //   volume, number, pages, doi (used in BibTeX), url, pdf, code, abstract.
 // With an empty authors list, the author line and BibTeX button are hidden.
 const publications = {
@@ -576,6 +572,7 @@ const publications = {
       authors: ["Kumar, A.", "Atey, K.", "Kumar, S.", "Sethi, A."],
       venue: "International Conference on Learning Representations",
       venueShort: "ICLR",
+      logo: "iclr.png",
       year: 2027,
       type: "Conference",
       selected: true,
@@ -586,6 +583,7 @@ const publications = {
       authors: ["Chakrabarty, N.", "Kumar, S.", "Sethi, A.", "Kaushal, R.", "Saha, S.", "Chaudhari, V.", "Garg, V.", "More, S.", "Prabhash, K.", "Noronha, V.", "Shetty, N.", "Chaturvedi, P."],
       venue: "Cancers",
       venueShort: "Cancers",
+      logo: "cancers.png",
       details: "19(1), 70",
       volume: "19",
       number: "1",
@@ -604,6 +602,7 @@ const publications = {
       authors: ["Kumar, A.", "Das, S.", "Kumar, S.", "Atey, K.", "Sethi, A."],
       venue: "Conference on Neural Information Processing Systems",
       venueShort: "NeurIPS",
+      logo: "neurips.png",
       year: 2026,
       type: "Conference",
       selected: true,
@@ -614,6 +613,7 @@ const publications = {
       authors: ["Soni, V.", "Kumar, S.", "Kumar, A.", "Atey, K.", "Sekhar, A.", "Sethi, A."],
       venue: "British Machine Vision Conference",
       venueShort: "BMVC",
+      logo: "bmvc.png",
       year: 2026,
       type: "Conference",
       selected: true,
@@ -624,6 +624,7 @@ const publications = {
       authors: ["Atey, K.", "Bangera, S.", "Kumar, S.", "Kumar, A.", "Sethi, A."],
       venue: "Grounding Language Models: Learning Faithfully and Efficiently Workshop, EMNLP",
       venueShort: "EMNLP",
+      logo: "emnlp.png",
       year: 2026,
       type: "Workshop",
     },
@@ -633,6 +634,7 @@ const publications = {
       authors: ["Sharma, P.", "Dasgupta, A.", "Choudhary, S.", "Gudi, S.", "Tuteja, J.", "Aggarwal, G.", "Sharma, S.", "Sutar, A.", "Patil, D.", "Gadge, S.", "Chatterjee, A.", "Gupta, T.", "Bameta, T.", "Sethi, A."],
       venue: "Clinical Oncology",
       venueShort: "Clin. Oncol.",
+      logo: "clinical-oncology.jpg",
       details: "104387",
       pages: "104387",
       year: 2026,
@@ -646,6 +648,7 @@ const publications = {
       authors: ["Bohra, S.", "Rani, M.", "Choudhary, R.R.", "Kumar, S."],
       venue: "Computer and Decision Making: An International Journal",
       venueShort: "COMDEM",
+      logo: "comdem.png",
       details: "4(1.1), 607–623",
       volume: "4",
       number: "1.1",
@@ -661,6 +664,7 @@ const publications = {
       authors: ["Bugalia, S.", "Kumar, S.", "Tripathi, J.P.", "Martcheva, M."],
       venue: "Mathematics and Computers in Simulation",
       venueShort: "MATCOM",
+      logo: "matcom.jpg",
       details: "245, 295–324",
       volume: "245",
       pages: "295--324",
@@ -705,7 +709,6 @@ const contactPageData = {
 };
 
 export {
-  settings,
   seo,
   greeting,
   news,

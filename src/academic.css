@@ -14,6 +14,8 @@
   --line: #dfe4e9;
   --accent: #0b6e7d;
   --on-accent: #ffffff;
+  --journal: #8a4b14;
+  --workshop: #5b4a99;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -24,6 +26,8 @@ html[data-theme="dark"] {
   --line: #333b44;
   --accent: #5cc4d3;
   --on-accent: #0d1a1d;
+  --journal: #e0a56b;
+  --workshop: #b3a4ec;
 }
 
 body {
@@ -82,10 +86,19 @@ body {
 .news .row { padding: 9px 0; }
 
 /* Papers */
-.paper { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.paper { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .paper:last-child { border-bottom: 0; }
 .badge { display: block; padding: 4px 8px; border-radius: 3px; background: var(--accent); color: var(--on-accent); text-align: center; font-size: 13px; line-height: 1.4; font-weight: 500; }
-.paper-kind { display: block; margin-top: 4px; text-align: center; font-size: 13px; color: var(--muted); }
+.badge-journal { background: var(--journal); }
+.badge-workshop { background: var(--workshop); }
+/* Logos keep a white tile in dark mode, since most have dark lettering. */
+.venue-logo, .org-logo { display: flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid var(--line); border-radius: 4px; }
+.venue-logo { min-height: 92px; padding: 8px; margin-bottom: 8px; }
+.venue-logo img { display: block; max-width: 100%; max-height: 132px; }
+.org-logo { width: 64px; height: 64px; padding: 6px; margin-bottom: 8px; }
+.org-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.paper-venue i { width: 18px; }
+.btn i { color: var(--muted); margin-right: 3px; }
 .paper .paper-authors, .paper .paper-venue { margin: 3px 0 0; font-size: 15px; color: var(--muted); }
 .paper-authors strong { color: var(--fg); }
 .paper-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -116,5 +129,7 @@ body {
   .wrap { padding-left: 18px; padding-right: 18px; }
   .row, .paper { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .paper-side { display: flex; align-items: center; gap: 10px; }
-  .paper-kind { margin: 0; }
+  .venue-logo { width: 120px; min-height: 64px; margin: 0; }
+  .venue-logo img { max-height: 96px; }
+  .org-logo { width: 52px; height: 52px; }
 }

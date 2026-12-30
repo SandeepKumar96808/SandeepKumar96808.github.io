@@ -1,5 +1,6 @@
 import React from "react";
 import Layout from "../../components/layout/Layout";
+import OrgLogo from "../../components/layout/OrgLogo";
 import { experience, skills } from "../../portfolio.js";
 
 export default function Experience() {
@@ -12,7 +13,10 @@ export default function Experience() {
           <h2>{section.title}</h2>
           {section.experiences.map((job) => (
             <div className="row" key={job.title + job.company}>
-              <div className="row-label">{job.duration}</div>
+              <div className="row-label">
+                <OrgLogo file={job.logo_path} />
+                {job.duration}
+              </div>
               <div>
                 <h3>{job.title}</h3>
                 <span className="muted">
