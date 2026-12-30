@@ -1,53 +1,36 @@
-import React, { Component } from "react";
-import Header from "../../components/header/Header";
-import Footer from "../../components/footer/Footer";
-import TopButton from "../../components/topButton/TopButton";
-import Educations from "../../containers/education/Educations";
-import Certifications from "../../containers/certifications/Certifications";
-import CompetitiveSites from "../../components/competitiveSites/CompetitiveSites";
-import EducationImg from "./EducationImg";
-import { competitiveSites } from "../../portfolio";
-import { certifications } from "../../portfolio";
-import "./EducationComponent.css";
-import { Fade } from "react-reveal";
+import React from "react";
+import Layout from "../../components/layout/Layout";
+import { certifications, degrees } from "../../portfolio.js";
 
-class Education extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div className="education-main">
-        <Header theme={this.props.theme} />
-        <div className="basic-education">
-          <Fade bottom duration={2000} distance="40px">
-            <div className="heading-div">
-              <div className="heading-img-div">
-                {/* <img
-									src={require("../../assets/images/education.svg")}
-									alt=""
-								/> */}
-                <EducationImg theme={theme} />
-              </div>
-              <div className="heading-text-div">
-                <h1 className="heading-text" style={{ color: theme.text }}>
-                  Education
-                </h1>
-                <h3 className="heading-sub-text" style={{ color: theme.text }}>
-                  Basic Qualification and Certifcations
-                </h3>
-                <CompetitiveSites logos={competitiveSites.competitiveSites} />
-              </div>
-            </div>
-          </Fade>
-          <Educations theme={this.props.theme} />
-          {certifications.certifications.length > 0 ? (
-            <Certifications theme={this.props.theme} />
-          ) : null}
+export default function Education() {
+  return (
+    <Layout>
+      <h1>Education</h1>
+      {degrees.degrees.map((d) => (
+        <div className="row" key={d.title}>
+          <div className="row-label">{d.duration}</div>
+          <div>
+            <h3>{d.subtitle}</h3>
+            <a href={d.website_link} target="_blank" rel="noopener noreferrer">
+              {d.title}
+            </a>
+            <ul className="plain">
+              {d.descriptions.map((text) => (
+                <li key={text}>{text.replace(/^⚡\s*/, "")}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <Footer theme={this.props.theme} />
-        <TopButton theme={this.props.theme} />
-      </div>
-    );
-  }
+      ))}
+      <h2>Certifications and awards</h2>
+      <ul className="plain">
+        {certifications.certifications.map((c) => (
+          <li key={c.title + c.subtitle}>
+            {c.title}{" "}
+            <span className="muted">({c.subtitle.replace(/^-\s*/, "")})</span>
+          </li>
+        ))}
+      </ul>
+    </Layout>
+  );
 }
-
-export default Education;

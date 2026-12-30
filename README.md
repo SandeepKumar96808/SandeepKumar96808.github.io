@@ -20,7 +20,9 @@ Almost everything on the site comes from one file: **`src/portfolio.js`**.
 | To change… | Edit |
 |---|---|
 | Name, intro text, social links, Google Scholar link | `greeting` and `socialMediaLinks` in `src/portfolio.js` |
-| "What I Do" skills on the home page | `skills` |
+| Home page introduction and interests | `greeting.about`, `greeting.interests` |
+| Home page news | `news` |
+| Skills (home and Experience pages) | `skills` |
 | Education and certifications | `degrees`, `certifications` |
 | Experience | `experience` |
 | Publications | `publicationsHeader` and `publications` |
@@ -38,7 +40,7 @@ Add an entry to `publications.data` in `src/portfolio.js`:
   authors: ["Author, A.", "Kumar, S.", "Author, B."],
   venue: "Full venue name",
   venueShort: "NeurIPS",
-  logo: "neurips.png",      // file in src/assets/images/venues/, or "" for a text badge
+  selected: true,           // show under "Selected publications" on the home page
   year: 2026,
   type: "Conference",       // "Conference" | "Workshop" | "Journal"
   url: "",                  // paper page — leave "" to hide the Paper button
@@ -47,17 +49,19 @@ Add an entry to `publications.data` in `src/portfolio.js`:
 },
 ```
 
-The name in `publicationsHeader.authorName` is shown in bold in every author list. BibTeX is generated automatically.
+`details`, `volume`, `number`, `pages`, `doi` and `abstract` are optional. The names in `publicationsHeader.authorNames` are shown in bold in every author list. BibTeX is generated automatically.
 
 ### Images and files
 
 | File | Used for |
 |---|---|
-| `src/assets/images/sandeep_illustration.png` | Home page illustration |
-| `src/assets/images/sandeep_profile.png` (and `public/images/`) | Profile photo (Contact page, search results) |
+| `src/assets/images/sandeep_profile.png` (and `public/images/`) | Profile photo (sidebar, search results) |
 | `public/icons/profile-og.png` | Preview image when the link is shared (1200×630) |
-| `src/assets/images/venues/` | Conference and journal logos on the Publications page |
 | `src/assets/docs/Sandeep_Kumar_Resume.pdf` and `public/docs/Sandeep_Kumar_Resume.pdf` | Resume viewer and download — replace **both** when updating the resume |
+
+### Colours and layout
+
+Colours for light and dark mode, fonts and page styles are in `src/academic.css`. The menu is in `src/components/header/Header.js`. Set `isSplash` to `false` in `src/portfolio.js` to turn off the opening animation.
 
 ## Search engines (SEO)
 

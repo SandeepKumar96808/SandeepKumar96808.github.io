@@ -38,6 +38,16 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <meta name="theme-color" content="#0E1B2C" />
 
+    <!-- Apply the saved or system colour theme before first paint -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

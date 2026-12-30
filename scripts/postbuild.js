@@ -48,7 +48,7 @@ const navLinks = [
 
 const papers = [...p.publications.data].sort((a, b) => b.year - a.year);
 const paperItem = (pub) =>
-  `<strong>${esc(pub.title)}</strong>. ${esc(pub.authors.join(", "))}. <em>${esc(pub.venue)}</em>, ${pub.year}.`;
+  `<strong>${esc(pub.title)}</strong>. ${pub.authors.length ? `${esc(pub.authors.join(", "))} ` : ""}<em>${esc(pub.venue)}</em>${pub.details ? `, ${esc(pub.details)}` : ""}, ${pub.year}.`;
 
 const intro = `<p><strong>Sandeep Kumar</strong> (also known as <strong>Sandeep Choudhary</strong>) is a PhD researcher at the Centre for Machine Intelligence and Data Science (CMInDS), IIT Bombay, Mumbai.</p><p>${esc(p.greeting.subTitle)}</p>`;
 
@@ -91,7 +91,7 @@ function staticBody(route) {
   const nav = navLinks.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" · ");
   return (
     `<div class="seo-static">` +
-    `<style>.seo-static{max-width:860px;margin:0 auto;padding:32px 20px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#0E1B2C;line-height:1.6}.seo-static a{color:#0E7C8C}.seo-static h1{font-size:2rem;line-height:1.2}.seo-static li{margin:6px 0}</style>` +
+    `<style>.seo-static{max-width:860px;margin:0 auto;padding:32px 20px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg,#1c2733);line-height:1.6}.seo-static a{color:var(--accent,#0b6e7d)}.seo-static h1{font-size:2rem;line-height:1.2}.seo-static li{margin:6px 0}</style>` +
     `<nav>${nav}</nav>${bodies[route]()}` +
     `</div>`
   );
@@ -102,11 +102,15 @@ function publicationsJsonLd() {
     "@type": "ScholarlyArticle",
     headline: pub.title,
     name: pub.title,
-    author: pub.authors.map((a) =>
-      a === p.publicationsHeader.authorName
-        ? { "@id": `${seo.siteUrl}/#person` }
-        : { "@type": "Person", name: a }
-    ),
+    ...(pub.authors.length
+      ? {
+          author: pub.authors.map((a) =>
+            p.publicationsHeader.authorNames.includes(a)
+              ? { "@id": `${seo.siteUrl}/#person` }
+              : { "@type": "Person", name: a }
+          ),
+        }
+      : {}),
     datePublished: String(pub.year),
     isPartOf: { "@type": pub.type === "Journal" ? "Periodical" : "Event", name: pub.venue },
     ...(pub.url ? { url: pub.url } : {}),

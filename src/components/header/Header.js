@@ -1,135 +1,82 @@
-import React, { Component } from "react";
-import "./Header.css";
-import { Fade } from "react-reveal";
+import React, { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { greeting } from "../../portfolio.js";
 import SeoHeader from "../seoHeader/SeoHeader";
 
-const onMouseEnter = (event, color) => {
-  const el = event.target;
-  el.style.backgroundColor = color;
-};
+const LINKS = [
+  ["/", "About"],
+  ["/publications", "Publications"],
+  ["/projects", "Projects"],
+  ["/experience", "Experience"],
+  ["/education", "Education"],
+  ["/resume", "CV"],
+  ["/contact", "Contact"],
+];
 
-const onMouseOut = (event) => {
-  const el = event.target;
-  el.style.backgroundColor = "transparent";
-};
-
-class Header extends Component {
-  render() {
-    const theme = this.props.theme;
-    const link = "/";
-    return (
-      <Fade top duration={1000} distance="20px">
-        <SeoHeader />
-        <div>
-          <header className="header">
-            <NavLink to={link} tag={Link} className="logo">
-              <span style={{ color: theme.text }}> &lt;</span>
-              <span className="logo-name" style={{ color: theme.text }}>
-                {greeting.logo_name}
-              </span>
-              <span style={{ color: theme.text }}>/&gt;</span>
-            </NavLink>
-            <input className="menu-btn" type="checkbox" id="menu-btn" />
-            <label className="menu-icon" htmlFor="menu-btn">
-              <span className="navicon"></span>
-            </label>
-            <ul className="menu" style={{ backgroundColor: theme.body }}>
-              <li>
-                <NavLink
-                  to="/"
-                  exact
-                  isActive={(match, location) =>
-                    location.pathname === "/" ||
-                    location.pathname.startsWith("/home")
-                  }
-                  tag={Link}
-                  activeStyle={{ fontWeight: "bold" }}
-                  style={{ color: theme.text }}
-                  onMouseEnter={(event) => onMouseEnter(event, theme.highlight)}
-                  onMouseOut={(event) => onMouseOut(event)}
-                >
-                  Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/education"
-                  tag={Link}
-                  activeStyle={{ fontWeight: "bold" }}
-                  style={{ color: theme.text }}
-                  onMouseEnter={(event) => onMouseEnter(event, theme.highlight)}
-                  onMouseOut={(event) => onMouseOut(event)}
-                >
-                  Education
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/experience"
-                  tag={Link}
-                  activeStyle={{ fontWeight: "bold" }}
-                  style={{ color: theme.text }}
-                  onMouseEnter={(event) => onMouseEnter(event, theme.highlight)}
-                  onMouseOut={(event) => onMouseOut(event)}
-                >
-                  Experience
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/projects"
-                  tag={Link}
-                  activeStyle={{ fontWeight: "bold" }}
-                  style={{ color: theme.text }}
-                  onMouseEnter={(event) => onMouseEnter(event, theme.highlight)}
-                  onMouseOut={(event) => onMouseOut(event)}
-                >
-                  Projects
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/publications"
-                  tag={Link}
-                  activeStyle={{ fontWeight: "bold" }}
-                  style={{ color: theme.text }}
-                  onMouseEnter={(event) => onMouseEnter(event, theme.highlight)}
-                  onMouseOut={(event) => onMouseOut(event)}
-                >
-                  Publications
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/resume"
-                  tag={Link}
-                  activeStyle={{ fontWeight: "bold" }}
-                  style={{ color: theme.text }}
-                  onMouseEnter={(event) => onMouseEnter(event, theme.highlight)}
-                  onMouseOut={(event) => onMouseOut(event)}
-                >
-                  Resume
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/contact"
-                  tag={Link}
-                  activeStyle={{ fontWeight: "bold" }}
-                  style={{ color: theme.text }}
-                  onMouseEnter={(event) => onMouseEnter(event, theme.highlight)}
-                  onMouseOut={(event) => onMouseOut(event)}
-                >
-                  Contact
-                </NavLink>
-              </li>
-            </ul>
-          </header>
-        </div>
-      </Fade>
-    );
-  }
+// The saved or system theme is applied before first paint in public/index.html.
+function ThemeToggle() {
+  const root = document.documentElement;
+  const [dark, setDark] = useState(root.dataset.theme === "dark");
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      // Storage unavailable: the choice lasts until the page is reloaded.
+    }
+    setDark(!dark);
+  };
+  return (
+    <button
+      type="button"
+      className="icon-btn"
+      onClick={toggle}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      <i className={dark ? "fas fa-sun" : "fas fa-moon"} aria-hidden="true"></i>
+    </button>
+  );
 }
-export default Header;
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="masthead site">
+      <SeoHeader />
+      <nav className="wrap" aria-label="Main">
+        <Link to="/" className="masthead-name">
+          {greeting.logo_name}
+        </Link>
+        <ul id="site-menu" className={`masthead-links${open ? " open" : ""}`}>
+          {LINKS.map(([to, label]) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                onClick={() => setOpen(false)}
+                isActive={(match, { pathname }) =>
+                  to === "/"
+                    ? pathname === "/" || pathname.startsWith("/home")
+                    : Boolean(match)
+                }
+              >
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <ThemeToggle />
+        <button
+          type="button"
+          className="icon-btn menu-toggle"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label="Menu"
+        >
+          <i className={open ? "fas fa-times" : "fas fa-bars"} aria-hidden="true"></i>
+        </button>
+      </nav>
+    </header>
+  );
+}

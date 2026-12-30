@@ -1,11 +1,8 @@
 import React, { Component } from "react";
-import Header from "../../components/header/Header";
-import Footer from "../../components/footer/Footer";
-import { Fade } from "react-reveal";
+import Layout from "../../components/layout/Layout";
 import "./Resume.css";
 import myResumePdf from "../../assets/docs/Sandeep_Kumar_Resume.pdf";
 import { Document, Page, pdfjs } from "react-pdf";
-import TopButton from "../../components/topButton/TopButton";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
@@ -43,7 +40,7 @@ export default class ResumePage extends Component {
   scrollToPdfTop = () => {
     const el = this.pdfTopRef.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - 8;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - 66;
     if (window.pageYOffset > top) window.scrollTo({ top, behavior: "smooth" });
   };
 
@@ -100,20 +97,16 @@ export default class ResumePage extends Component {
   };
 
   render() {
-    const theme = this.props.theme;
     const { pageWidth, numPages, currentPage, isLoading, error } = this.state;
 
     return (
-      <div className="resume-main">
-        <Header theme={theme} />
+      <Layout sidebar={false}>
         <div className="resume-view">
-          <Fade bottom duration={2000} distance="40px">
             <div>
               {/* Toolbar: stays pinned at the top while scrolling */}
               <div
                 className="resume-toolbar"
                 ref={this.pdfTopRef}
-                style={{ backgroundColor: theme.body, borderColor: theme.text + "1F" }}
               >
                 <div className="resume-toolbar-nav">
                   <button
@@ -121,7 +114,6 @@ export default class ResumePage extends Component {
                     disabled={!numPages || currentPage === 1}
                     className="resume-toolbar-btn"
                     aria-label="Previous page"
-                    style={{ color: theme.text, borderColor: theme.text }}
                   >
                     <i className="fas fa-chevron-left" aria-hidden="true"></i>
                     <span className="resume-toolbar-label">Previous</span>
@@ -129,7 +121,6 @@ export default class ResumePage extends Component {
                   <span
                     className="resume-page-info"
                     aria-live="polite"
-                    style={{ color: theme.text }}
                   >
                     Page {currentPage} of {numPages || "–"}
                   </span>
@@ -138,7 +129,6 @@ export default class ResumePage extends Component {
                     disabled={!numPages || currentPage === numPages}
                     className="resume-toolbar-btn"
                     aria-label="Next page"
-                    style={{ color: theme.text, borderColor: theme.text }}
                   >
                     <span className="resume-toolbar-label">Next</span>
                     <i className="fas fa-chevron-right" aria-hidden="true"></i>
@@ -150,7 +140,6 @@ export default class ResumePage extends Component {
                   target="_blank"
                   rel="noopener noreferrer"
                   download="Sandeep_Kumar_Resume.pdf"
-                  style={{ color: theme.body, backgroundColor: theme.text }}
                 >
                   <i className="fas fa-download" aria-hidden="true"></i>
                   <span className="resume-toolbar-label">Download</span>
@@ -224,11 +213,8 @@ export default class ResumePage extends Component {
                 </div>
               )}
             </div>
-          </Fade>
         </div>
-        <Footer theme={theme} onToggle={this.props.onToggle}/>
-        <TopButton theme={theme} />
-      </div>
+      </Layout>
     );
   }
 }

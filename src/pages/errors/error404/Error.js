@@ -1,39 +1,15 @@
-import React, { Component } from "react";
-import Header from "../../../components/header/Header";
-import Footer from "../../../components/footer/Footer";
-import TopButton from "../../../components/topButton/TopButton";
-import { Fade } from "react-reveal";
-import "./Error.css";
+import React from "react";
 import { Link } from "react-router-dom";
+import Layout from "../../../components/layout/Layout";
 
-export default class Error extends Component {
-  render() {
-    const theme = this.props.theme;
-    return (
-      <div className="error-main">
-        <Header theme={this.props.theme} />
-        <div className="error-class">
-          <Fade bottom duration={2000} distance="40px">
-            <h1>Woops</h1>
-            <h1 className="error-404">404</h1>
-            <p>The requested page is unavailable at the moment!</p>
-            <Link
-              className="main-button"
-              to="/"
-              style={{
-                color: theme.body,
-                backgroundColor: theme.text,
-                border: `solid 1px ${theme.text}`,
-                display: "inline-flex",
-              }}
-            >
-              Go Home
-            </Link>
-          </Fade>
-        </div>
-        <Footer theme={this.props.theme} />
-        <TopButton theme={this.props.theme} />
-      </div>
-    );
-  }
+export default function Error404() {
+  return (
+    <Layout>
+      <h1>Page not found</h1>
+      <p>There is no page at this address. It may have moved.</p>
+      <p>
+        <Link to="/">Go to the home page</Link>
+      </p>
+    </Layout>
+  );
 }

@@ -27,6 +27,14 @@ const greeting = {
   profile_image_path: "sandeep_profile.png",
   subTitle:
     "I'm Sandeep Kumar (Sandeep Choudhary), a PhD researcher at the Centre for Machine Intelligence and Data Science (CMInDS), IIT Bombay, working on Computer Vision, Medical Image Analysis and Vision-Language Models. I build end-to-end deep learning pipelines for CT/MRI, from DICOM/NIfTI preprocessing to clinically grounded evaluation.",
+  // "About" paragraphs on the home page.
+  about: [
+    "I am a PhD researcher at the Centre for Machine Intelligence and Data Science (CMInDS), IIT Bombay, supervised by Prof. Amit Sethi. I work on computer vision, medical image analysis and vision-language models.",
+    "My research uses AI to help doctors read medical images: predicting patient survival, classifying PD-L1 status in lung cancer, segmenting tumours and organs at risk, and learning from whole-slide images with few labels. I also work on trustworthy language and vision-language models, and on mathematical modelling.",
+  ],
+  interests: ["Medical Image Analysis", "Computer Vision", "Vision-Language Models", "Survival Prediction", "Trustworthy AI", "Multimodal Learning"],
+  affiliation: "CMInDS, IIT Bombay",
+  location: "Mumbai, India",
   highlights: ["IIT Bombay", "Medical Imaging AI", "Computer Vision", "Vision-Language Models", "Deep Learning"],
   logoHighlights: [
     { name: "IIT Bombay", logo_path: "iitb_logo.png", link: "https://www.iitb.ac.in/" },
@@ -43,6 +51,17 @@ const greeting = {
   githubProfile: "https://github.com/SandeepKumar96808",
   googleScholar: "https://scholar.google.com/citations?user=5MtkzYsAAAAJ&hl=en",
 };
+
+// News on the home page, newest first. "to" links to a page of this site,
+// "href" to another website; both are optional.
+const news = [
+  { date: "Dec 2026", text: "Our paper on predicting PD-L1 expression and overall survival in lung cancer from CT is published in Cancers.", href: "https://www.mdpi.com/2072-6694/19/1/70" },
+  { date: "Dec 2026", text: "HCTMNet, on all-in-one image restoration, is published in Computer and Decision Making.", href: "https://doi.org/10.1922/comdem.v4i1.1.19704" },
+  { date: "Dec 2026", text: "Our paper on autosegmentation of organs at risk in craniospinal irradiation appears in Clinical Oncology.", href: "https://doi.org/10.1016/j.clon.2026.104387" },
+  { date: "2026", text: "Model-Substitution Risk Control will appear at ICLR 2027.", to: "/publications" },
+  { date: "2026", text: "Concept-Aware Wasserstein Routing for few-shot WSI classification is at NeurIPS 2026.", to: "/publications" },
+  { date: "2026", text: "OmniSurvival is at BMVC 2026, and DTS is at an EMNLP 2026 workshop.", to: "/publications" },
+];
 
 const socialMediaLinks = [
   {
@@ -540,71 +559,115 @@ const publicationsHeader = {
   description:
     "My research uses AI to help doctors read medical images and radiology scans. I work on predicting patient survival, classifying PD-L1 status in cancer, segmenting tumors and organs, and generating radiology reports from 3D scans with vision-language models. I also study trustworthy language models and mathematical modeling.",
   avatar_image_path: "projects_image.svg",
-  // Name as it appears in author lists; it is highlighted on each card.
-  authorName: "Kumar, S.",
+  // Your name as it appears in author lists; each form is shown in bold.
+  authorNames: ["Kumar, S.", "Choudhary, S."],
 };
 
-// type: "Conference" | "Journal" | "Workshop"
-// Leave url / code / pdf empty ("") to hide that button on the card.
-// logo: file in src/assets/images/venues/ (leave empty to show a text badge).
+// Required: id, title, authors, venue, venueShort, year, type
+//   ("Conference" | "Journal" | "Workshop").
+// Optional: selected (show on the home page), details (volume/pages as shown),
+//   volume, number, pages, doi (used in BibTeX), url, pdf, code, abstract.
+// With an empty authors list, the author line and BibTeX button are hidden.
 const publications = {
   data: [
     {
+      id: "model-substitution-iclr-2027",
+      title: "Model-Substitution Risk Control: Verified Repair of Visual Claims",
+      authors: ["Kumar, A.", "Atey, K.", "Kumar, S.", "Sethi, A."],
+      venue: "International Conference on Learning Representations",
+      venueShort: "ICLR",
+      year: 2027,
+      type: "Conference",
+      selected: true,
+    },
+    {
+      id: "pdl1-nsclc-cancers-2027",
+      title: "Incremental Value of Deep Learning Beyond Clinical, Radiomic, and Semantic Imaging Features for Predicting PD-L1 Expression and Overall Survival in Non-Small Cell Lung Cancer Using Pre-Treatment CT",
+      authors: ["Chakrabarty, N.", "Kumar, S.", "Sethi, A.", "Kaushal, R.", "Saha, S.", "Chaudhari, V.", "Garg, V.", "More, S.", "Prabhash, K.", "Noronha, V.", "Shetty, N.", "Chaturvedi, P."],
+      venue: "Cancers",
+      venueShort: "Cancers",
+      details: "19(1), 70",
+      volume: "19",
+      number: "1",
+      pages: "70",
+      year: 2027,
+      type: "Journal",
+      selected: true,
+      doi: "10.3390/cancers0004759896",
+      url: "https://www.mdpi.com/2072-6694/19/1/70",
+      pdf: "https://www.mdpi.com/2072-6694/19/1/70/pdf",
+      abstract: "Background and Objectives: Non-invasive biomarkers could complement biopsy for assessing programmed death-ligand 1 (PD-L1) expression and prognosis in advanced non-small cell lung carcinoma (NSCLC). In this study, we evaluated deep learning (DL)-based automated lung tumour segmentation on computed tomography (CT) and examined whether DL features, alone or combined with clinical, radiomics and semantic imaging variables, predict PD-L1 tumour proportion score (TPS) and overall survival (OS). Methods: We retrospectively analysed 474 patients with advanced NSCLC who underwent pre-treatment CT between 2017 and 2022, with survival follow-up through December 2024, across five tasks: tumour autosegmentation, binary PD-L1 classification (TPS ≥ 1% and ≥ 50%), three-class PD-L1 classification, and OS prediction. Across four domains, namely DL (D), clinical/molecular variables (C), radiomics (R), and semantic imaging (S), we benchmarked eight DL models: RegionWindow, Lu-DLR, Merlin, CT-FM, Curia-2, TAP-CT, VoCo, and COLIPRI, using Dice similarity coefficient (DSC), AUROC, AUPRC, and Harrell’s C-index, as appropriate. Results: Median age was 58 years (IQR: 50–65), and 69.2% were males. The nnU-Net used for downstream analyses achieved a median DSC of 0.857. At TPS ≥ 1%, standalone Lu-DLR achieved an AUROC of 0.610 and an AUPRC of 0.868, compared with a prevalence baseline of 0.827. Lu-DLR+C+R+S achieved an AUROC of 0.651 at TPS ≥ 50% and a three-class macro-AUROC of 0.593. VoCo+C+R achieved a C-index of 0.628 for OS. At TPS ≥ 50%, removing attenuation descriptors significantly reduced AUROC in three of eight models after multiplicity correction. Adding VoCo to C+R+S reduced AUROC by 0.0323 (adjusted p < 0.001). Conclusions: Paired comparisons across eight DL models (including the study-specific RegionWindow) and 71 factorial C+R+S configurations per endpoint identified complementary information in two routinely collected CT descriptors. No deep representation significantly improved C+R+S after correction. These findings support benchmarking against comprehensive baselines and warrant external validation before clinical use.",
+    },
+    {
       id: "wasserstein-routing-wsi-neurips-2026",
-      title:
-        "Concept-Aware Wasserstein Routing with Vision-Language Guidance for Few-Shot WSI Classification",
+      title: "Concept-Aware Wasserstein Routing with Vision-Language Guidance for Few-Shot WSI Classification",
       authors: ["Kumar, A.", "Das, S.", "Kumar, S.", "Atey, K.", "Sethi, A."],
       venue: "Conference on Neural Information Processing Systems",
       venueShort: "NeurIPS",
-      logo: "neurips.png",
       year: 2026,
       type: "Conference",
-      url: "",
-      pdf: "",
-      code: "",
+      selected: true,
     },
     {
       id: "omnisurvival-bmvc-2026",
-      title:
-        "OmniSurvival: Ensemble Mixture Density Learning for Oncology Survival Prediction",
+      title: "OmniSurvival: Ensemble Mixture Density Learning for Oncology Survival Prediction",
       authors: ["Soni, V.", "Kumar, S.", "Kumar, A.", "Atey, K.", "Sekhar, A.", "Sethi, A."],
       venue: "British Machine Vision Conference",
       venueShort: "BMVC",
-      logo: "bmvc.png",
       year: 2026,
       type: "Conference",
-      url: "",
-      pdf: "",
-      code: "",
+      selected: true,
     },
     {
       id: "dts-hallucination-emnlp-2026",
-      title:
-        "DTS: Discriminant Truthfulness Scoring for Training-Free Hallucination Detection",
+      title: "DTS: Discriminant Truthfulness Scoring for Gradient-Free Hallucination Detection",
       authors: ["Atey, K.", "Bangera, S.", "Kumar, S.", "Kumar, A.", "Sethi, A."],
-      venue:
-        "Grounding Language Models: Learning Faithfully and Efficiently Workshop, EMNLP",
-      venueShort: "EMNLP Workshop",
-      logo: "emnlp.png",
+      venue: "Grounding Language Models: Learning Faithfully and Efficiently Workshop, EMNLP",
+      venueShort: "EMNLP",
       year: 2026,
       type: "Workshop",
-      url: "",
-      pdf: "",
-      code: "",
+    },
+    {
+      id: "csi-autosegmentation-clinical-oncology-2026",
+      title: "Deep Learning-Based Autosegmentation of Thoracic and Abdominal Organs at Risk in Craniospinal Irradiation: A Geometric, Dosimetric, and NTCP-Based Evaluation",
+      authors: ["Sharma, P.", "Dasgupta, A.", "Choudhary, S.", "Gudi, S.", "Tuteja, J.", "Aggarwal, G.", "Sharma, S.", "Sutar, A.", "Patil, D.", "Gadge, S.", "Chatterjee, A.", "Gupta, T.", "Bameta, T.", "Sethi, A."],
+      venue: "Clinical Oncology",
+      venueShort: "Clin. Oncol.",
+      details: "104387",
+      pages: "104387",
+      year: 2026,
+      type: "Journal",
+      doi: "10.1016/j.clon.2026.104387",
+      url: "https://doi.org/10.1016/j.clon.2026.104387",
+    },
+    {
+      id: "hctmnet-comdem-2026",
+      title: "HCTMNet: Multi-Scale Selective Scan and Channel Attention for All-in-One Image Restoration",
+      authors: ["Bohra, S.", "Rani, M.", "Choudhary, R.R.", "Kumar, S."],
+      venue: "Computer and Decision Making: An International Journal",
+      venueShort: "COMDEM",
+      details: "4(1.1), 607–623",
+      volume: "4",
+      number: "1.1",
+      pages: "607--623",
+      year: 2026,
+      type: "Journal",
+      doi: "10.1922/comdem.v4i1.1.19704",
+      url: "https://doi.org/10.1922/comdem.v4i1.1.19704",
     },
     {
       id: "allee-effect-harvesting-amensalism",
-      title:
-        "Dynamic Interplay of Allee Effect and Harvesting in a Diseased Amensalism Model: Unraveling Ecological Complexity",
+      title: "Dynamic Interplay of Allee Effect and Harvesting in a Diseased Amensalism Model: Unraveling Ecological Complexity",
       authors: ["Bugalia, S.", "Kumar, S.", "Tripathi, J.P.", "Martcheva, M."],
-      venue: "Mathematics and Computers in Simulation (Elsevier)",
+      venue: "Mathematics and Computers in Simulation",
       venueShort: "MATCOM",
-      logo: "elsevier.png",
+      details: "245, 295–324",
+      volume: "245",
+      pages: "295--324",
       year: 2026,
       type: "Journal",
-      url: "https://www.sciencedirect.com/journal/mathematics-and-computers-in-simulation",
-      pdf: "",
-      code: "",
+      doi: "10.1016/j.matcom.2026.01.021",
+      url: "https://doi.org/10.1016/j.matcom.2026.01.021",
     },
   ],
 };
@@ -645,6 +708,7 @@ export {
   settings,
   seo,
   greeting,
+  news,
   socialMediaLinks,
   skills,
   competitiveSites,

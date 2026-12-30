@@ -313,3 +313,10 @@
     gap: 8px;
   }
 }
+
+/* Academic layout: sit below the sticky masthead and follow the colour theme */
+.resume-view { padding: 0; }
+.resume-toolbar { top: 59px; background: var(--bg); border-color: var(--line); }
+.resume-toolbar-btn { color: var(--fg); border-color: var(--line); }
+.site .resume-toolbar-download { background: var(--accent); color: var(--on-accent); }
+.resume-toolbar-btn, .resume-toolbar-download, .resume-page-info { font-family: inherit; }
